@@ -1,0 +1,6 @@
+#! /usr/bin/env node
+
+let fs=require("fs");
+let Phrase = require("stagg54-palindrome");
+let text=fs.readFileSync("phrases.txt", "utf-8");
+text.split("\n").filter(n => new Phrase(n).isPalindrome()).forEach (line => console.log(line));
