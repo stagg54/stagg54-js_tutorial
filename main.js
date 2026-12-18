@@ -1,7 +1,8 @@
 let Phrase=require("stagg54-palindrome");
 
-function palindromeTester(){
-  let string = prompt("Please enter a string for palindrome testing:");
+function palindromeTester(event){
+  event.preventDefault();
+  let string = event.target.phrase.value;
   let phrase=new Phrase(string);
   let palindromeResult=document.querySelector("#palindromeResult");
   if (phrase.isPalindrome()){
@@ -14,6 +15,5 @@ function palindromeTester(){
 
 let form =document.querySelector("#palindromeTester");
 form.addEventListener("submit", function(event){
-  event.preventDefault();
-  palindromeTester();
+  palindromeTester(event);
 });
