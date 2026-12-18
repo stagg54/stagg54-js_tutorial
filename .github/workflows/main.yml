@@ -15,7 +15,9 @@ jobs:
         with:
           node-version: '24.x'
       - name: install browserify
-        run: npm install --global browserify
+        run: |
+        - npm install --global browserify
+        - npm install stagg54-palindrome
       - name: browserify
         run: browserify main.js -o bundle.js
       - name: Upload artifact
