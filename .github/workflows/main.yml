@@ -16,15 +16,23 @@ jobs:
           node-version: '24.x'
       - name: install browserify
         run: |
-        - npm install --global browserify
-        - npm install stagg54-palindrome
+          npm install --global browserify
+          npm install stagg54-palindrome
       - name: browserify
         run: browserify main.js -o bundle.js
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp palindrome.html _site/index.html
+          cp palindrome.html bundle.js _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
 
   # Deployment job
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{steps.deployment.outputs.page_url}}
