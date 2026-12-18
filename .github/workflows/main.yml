@@ -1,6 +1,6 @@
 jobs:
   # Build job
-  on: push
+  on:  [push]
   build:
     runs-on: ubuntu-latest
     steps:
