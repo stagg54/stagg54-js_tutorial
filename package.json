@@ -1,5 +1,6 @@
 {
   "dependencies": {
-    "stagg54-palindrome": "^0.1.1"
+    "stagg54-palindrome": "^0.1.1",
+    "urllib": "^5.0.0"
   }
 }
