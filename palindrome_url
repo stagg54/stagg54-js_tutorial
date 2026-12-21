@@ -6,6 +6,6 @@ let url="https://cdn.learnenough.com/phrases.txt"
 
 urllib.request(url, { followRedirect: true }).then(({data, res}) => {
   let text = data.toString();
-  palindromes = text.split("\n").filter(n => new Phrase(n).isPalindrome());
+  let palindromes = text.split("\n").filter(n => new Phrase(n).isPalindrome());
   palindromes.forEach(line => console.log(line));
 });

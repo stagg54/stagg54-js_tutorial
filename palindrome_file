@@ -3,6 +3,6 @@
 let fs=require("node:fs");
 let Phrase = require("stagg54-palindrome");
 let text=fs.readFileSync("phrases.txt", "utf-8");
-palindromes = text.split("\n").filter(n => new Phrase(n).isPalindrome());
+let palindromes = text.split("\n").filter(n => new Phrase(n).isPalindrome());
 palindromes.forEach (line => console.log(line));
 fs.writeFileSync("output.txt", palindromes.join("\n"), "utf-8");

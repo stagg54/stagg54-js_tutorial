@@ -1,0 +1,15 @@
+#! /usr/bin/env node
+let urllib=require("urllib");
+const jsdom=require("jsdom");
+const { JSDOM } = jsdom;
+
+let url="https://en.wikipedia.org/wiki/LabVIEW"
+
+
+
+urllib.request(url, { followRedirect: true }).then(({data, res}) => {
+  const dom=new JSDOM(data.toString());
+  dom.window.document.querySelectorAll(".reference").forEach((element) => {element.remove();});
+  let paragraphs=dom.window.document.querySelectorAll("p");
+  paragraphs.forEach(n=> {console.log(n.textContent);});
+});
